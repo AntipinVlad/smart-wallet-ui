@@ -1,3 +1,5 @@
+import { expectTypeOf } from 'vitest';
+
 import { Currency, Language } from './common.enums';
 
 describe('common enums', () => {
@@ -36,9 +38,8 @@ describe('common enums', () => {
   it('enum constants are usable as their same-named types', () => {
     const currency: Currency = Currency.Eur;
     const language: Language = Language.Uk;
-    // @ts-expect-error currencies are lowercase
-    const upper: Currency = 'UAH';
 
-    expect([currency, language, upper]).toHaveLength(3);
+    expectTypeOf<'UAH'>().not.toExtend<Currency>();
+    expect([currency, language]).toHaveLength(2);
   });
 });

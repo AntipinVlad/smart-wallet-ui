@@ -1,3 +1,5 @@
+import { expectTypeOf } from 'vitest';
+
 import type {
   CategoriesResponse,
   CategoryTotal,
@@ -18,21 +20,18 @@ import type { Draft, OperationsPage } from './operation/operation.types';
 import type { UserCreateRequest, UserResponse, UserUpdateRequest } from './user/user.interfaces';
 import type { CreateWalletRequest, TotalBalance, WalletResponse } from './wallet/wallet.interfaces';
 
-// Compile-time contract: this file fails to compile if the model files drift from the backend JSON.
-// `@ts-expect-error` lines fail compilation when the error they expect disappears.
-
 function describeDraft(draft: Draft): string {
   if (draft.type === 'transfer') {
-    const narrowed: TransferDraft = draft;
-    // @ts-expect-error wallet_id exists only on expense/income drafts
-    void narrowed.wallet_id;
-    return `${narrowed.from_wallet_id ?? 'none'}->${narrowed.to_wallet_id ?? 'none'}`;
+    expectTypeOf(draft).toEqualTypeOf<TransferDraft>();
+    expectTypeOf(draft).toHaveProperty('from_wallet_id');
+    expectTypeOf(draft).not.toHaveProperty('wallet_id');
+    return `${draft.from_wallet_id ?? 'none'}->${draft.to_wallet_id ?? 'none'}`;
   }
-  const narrowed: OperationDraft = draft;
-  const kind: 'expense' | 'income' = narrowed.type;
-  // @ts-expect-error from_wallet_id exists only on transfer drafts
-  void narrowed.from_wallet_id;
-  return `${kind}:${narrowed.description}`;
+  expectTypeOf(draft).toEqualTypeOf<OperationDraft>();
+  expectTypeOf(draft.type).toEqualTypeOf<'expense' | 'income'>();
+  expectTypeOf(draft).toHaveProperty('wallet_id');
+  expectTypeOf(draft).not.toHaveProperty('from_wallet_id');
+  return `${draft.type}:${draft.description}`;
 }
 
 describe('api models (compile-time contract)', () => {
@@ -50,11 +49,10 @@ describe('api models (compile-time contract)', () => {
       description: null,
     } satisfies OperationResponse;
 
-    // @ts-expect-error money is a string, not a number
-    const bad: OperationResponse = { ...operation, amount: 1250.5 };
-
+    expectTypeOf<OperationResponse['amount']>().toEqualTypeOf<string>();
+    expectTypeOf<OperationResponse['amount']>().not.toEqualTypeOf<number>();
+    expectTypeOf<OperationResponse['category']>().toEqualTypeOf<string | null>();
     expect(operation.amount).toBe('1250.50');
-    expect(bad).toBeDefined();
   });
 
   it('models wallet balances as strings with lowercase currency', () => {
@@ -65,12 +63,12 @@ describe('api models (compile-time contract)', () => {
       currency: 'usd',
     } satisfies WalletResponse;
     const total = { total_balance: '10.00', currency: 'eur' } satisfies TotalBalance;
-    // @ts-expect-error currencies are lowercase
-    const upper: Currency = 'UAH';
 
+    expectTypeOf<WalletResponse['balance']>().toEqualTypeOf<string>();
+    expectTypeOf<TotalBalance['total_balance']>().toEqualTypeOf<string>();
+    expectTypeOf<'UAH'>().not.toExtend<Currency>();
     expect(wallet.balance).toBe('10.00');
     expect(total.total_balance).toBe('10.00');
-    expect(upper).toBeDefined();
   });
 
   it('keeps optional request fields optional (CreateWalletRequest, UserUpdateRequest)', () => {
@@ -98,21 +96,10 @@ describe('api models (compile-time contract)', () => {
     const step: TimelineStep = 'week';
     const report: ReportType = 'income';
     const kind: TipKind = 'advice';
-    // @ts-expect-error unknown language
-    const badLanguage: Language = 'de';
-    // @ts-expect-error unknown tip kind
-    const badKind: TipKind = 'Advice';
 
-    expect([
-      language,
-      operationType,
-      period,
-      step,
-      report,
-      kind,
-      badLanguage,
-      badKind,
-    ]).toHaveLength(8);
+    expectTypeOf<'de'>().not.toExtend<Language>();
+    expectTypeOf<'Advice'>().not.toExtend<TipKind>();
+    expect([language, operationType, period, step, report, kind]).toHaveLength(6);
   });
 
   it('narrows Draft by the type discriminator', () => {
@@ -193,11 +180,9 @@ describe('api models (compile-time contract)', () => {
         expense_change_percent: 12.5,
       },
     } satisfies SummaryResponse;
-    // @ts-expect-error share is a number
-    const bad: CategoryTotal = { ...category, share: '42.5' };
-
+    expectTypeOf<CategoryTotal['share']>().toEqualTypeOf<number>();
+    expectTypeOf<CategoryTotal['share']>().not.toEqualTypeOf<string>();
     expect(summary.expense_by_category[0]?.share).toBe(42.5);
-    expect(bad).toBeDefined();
   });
 
   it('models chart responses with numeric data and keyed datasets', () => {
