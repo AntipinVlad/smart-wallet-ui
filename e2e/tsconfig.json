@@ -1,0 +1,9 @@
+/* TypeScript configuration for Playwright end-to-end tests and their config file. */
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "include": ["**/*.ts", "../playwright.config.ts"]
+}
