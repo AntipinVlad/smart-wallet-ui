@@ -1,0 +1,25 @@
+<nav class="nav" [attr.data-nav-mode]="navMode()" [attr.aria-label]="'nav.label' | transloco">
+  @if (showAppName()) {
+    <span class="app-name">{{ 'common.appName' | transloco }}</span>
+  }
+  @for (item of items; track item.url) {
+    <a
+      class="nav-item"
+      [routerLink]="item.url"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      [routerLinkActiveOptions]="{ exact: item.exact }"
+      [attr.aria-label]="showLabels() ? null : (item.labelKey | transloco)"
+    >
+      <span class="indicator"
+        ><mat-icon aria-hidden="true">{{ item.icon }}</mat-icon></span
+      >
+      @if (showLabels()) {
+        <span class="label">{{ item.labelKey | transloco }}</span>
+      }
+    </a>
+  }
+</nav>
+<main class="content">
+  <router-outlet />
+</main>

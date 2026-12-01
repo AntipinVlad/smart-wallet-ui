@@ -1,1 +1,36 @@
-{}
+{
+  "errors": {
+    "NOT_AUTHENTICATED": "You are not signed in.",
+    "INVALID_CREDENTIALS": "Invalid login or password.",
+    "INVALID_REFRESH_TOKEN": "Your session has expired. Please sign in again.",
+    "WALLET_NOT_FOUND": "Wallet not found.",
+    "NOT_FOUND": "Not found.",
+    "METHOD_NOT_ALLOWED": "This action is not allowed.",
+    "USER_ALREADY_EXISTS": "A user with this login already exists.",
+    "WALLET_ALREADY_EXISTS": "A wallet in this currency already exists.",
+    "INSUFFICIENT_FUNDS": "Insufficient funds.",
+    "VALIDATION_ERROR": "Please check the entered data.",
+    "OPERATION_NOT_RECOGNIZED": "Could not recognize an operation in the text.",
+    "INVALID_PERIOD": "Invalid period.",
+    "RATE_LIMIT_EXCEEDED": "Too many requests. Please try again later.",
+    "INTERNAL_ERROR": "Internal server error.",
+    "EXCHANGE_RATE_NOT_FOUND": "Exchange rate not found.",
+    "AI_INVALID_RESPONSE": "The AI service returned an invalid response.",
+    "EXCHANGE_SERVICE_UNAVAILABLE": "Exchange rate service is unavailable.",
+    "AI_SERVICE_UNAVAILABLE": "AI service is unavailable.",
+    "DATABASE_UNAVAILABLE": "Service is temporarily unavailable.",
+    "HTTP_ERROR": "Request failed.",
+    "NETWORK_ERROR": "No connection to the server."
+  },
+  "nav": {
+    "label": "Main navigation",
+    "dashboard": "Dashboard",
+    "wallets": "Wallets",
+    "operations": "Operations",
+    "analytics": "Analytics",
+    "settings": "Settings"
+  },
+  "common": {
+    "appName": "Smart Wallet"
+  }
+}
