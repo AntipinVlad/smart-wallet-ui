@@ -1,3 +1,4 @@
+/** @schema ErrorCode */
 export const ErrorCode = {
   NOT_AUTHENTICATED: 'NOT_AUTHENTICATED',
   INVALID_CREDENTIALS: 'INVALID_CREDENTIALS',

@@ -1,4 +1,4 @@
-// PeriodPreset
+/** @schema PeriodPreset */
 export const PeriodPreset = {
   Month: 'month',
   Quarter: 'quarter',
@@ -7,7 +7,7 @@ export const PeriodPreset = {
 
 export type PeriodPreset = (typeof PeriodPreset)[keyof typeof PeriodPreset];
 
-// TimelineStep
+/** @schema TimelineStep */
 export const TimelineStep = {
   Day: 'day',
   Week: 'week',
@@ -16,7 +16,7 @@ export const TimelineStep = {
 
 export type TimelineStep = (typeof TimelineStep)[keyof typeof TimelineStep];
 
-// TimelineSeries
+/** @schema TimelineSeries */
 export const TimelineSeries = {
   Income: 'income',
   Expense: 'expense',
@@ -25,7 +25,7 @@ export const TimelineSeries = {
 
 export type TimelineSeries = (typeof TimelineSeries)[keyof typeof TimelineSeries];
 
-// ReportType
+/** @schema ReportType */
 export const ReportType = {
   Expense: 'expense',
   Income: 'income',
@@ -33,7 +33,7 @@ export const ReportType = {
 
 export type ReportType = (typeof ReportType)[keyof typeof ReportType];
 
-// PeriodSeries
+/** @schema PeriodSeries */
 export const PeriodSeries = {
   Current: 'current',
   Previous: 'previous',
@@ -41,7 +41,7 @@ export const PeriodSeries = {
 
 export type PeriodSeries = (typeof PeriodSeries)[keyof typeof PeriodSeries];
 
-// TipKind
+/** @schema TipKind */
 export const TipKind = {
   Observation: 'observation',
   Warning: 'warning',

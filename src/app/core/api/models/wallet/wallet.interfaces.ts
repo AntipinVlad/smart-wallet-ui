@@ -1,20 +1,20 @@
 import type { Currency } from '../common/common.enums';
 
 // ---- Wallet (schemas/wallet.py) ----
-// CreateWalletRequest
+/** @schema CreateWalletRequest */
 export interface CreateWalletRequest {
   name: string;
   initial_balance?: string;
   currency?: Currency;
 }
-// WalletResponse
+/** @schema WalletResponse */
 export interface WalletResponse {
   id: number;
   name: string;
   balance: string;
   currency: Currency;
 }
-// TotalBalance
+/** @schema TotalBalance */
 export interface TotalBalance {
   total_balance: string;
   currency: Currency;

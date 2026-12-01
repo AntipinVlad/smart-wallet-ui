@@ -28,6 +28,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      - run: npm run format:check
+      - run: npm run tooling:typecheck
+      - run: npm run leak:check
+      - run: npm run test:tooling
 
   test:
     name: Unit tests

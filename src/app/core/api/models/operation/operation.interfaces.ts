@@ -3,14 +3,14 @@ import type { PageParams } from '../common/common.interfaces';
 import type { OperationType } from './operation.enums';
 
 // ---- Operations (schemas/operation.py) ----
-// OperationRequest
+/** @schema OperationRequest */
 export interface OperationRequest {
   wallet_id: number;
   amount: string;
   description?: string | null;
   created_at?: string | null;
 }
-// OperationResponse
+/** @schema OperationResponse */
 export interface OperationResponse {
   id: number;
   wallet_id: number;
@@ -23,14 +23,17 @@ export interface OperationResponse {
   created_at: string;
   description: string | null;
 }
-// OperationListQuery (sort: "field,asc|desc" with fields of OperationSortField)
+/**
+ * sort: "field,asc|desc" with fields of OperationSortField.
+ * @schemaNone query params, not validated
+ */
 export interface OperationListQuery extends PageParams {
   sort?: string;
   wallet_id?: number | null;
   date_from?: string | null;
   date_to?: string | null;
 }
-// OperationSearchQuery
+/** @schemaNone query params, not validated */
 export interface OperationSearchQuery {
   q: string;
   limit?: number;
@@ -38,23 +41,26 @@ export interface OperationSearchQuery {
   date_from?: string | null;
   date_to?: string | null;
 }
-// TransferRequest
+/** @schema TransferRequest */
 export interface TransferRequest {
   from_wallet_id: number;
   to_wallet_id: number;
   amount: string;
   created_at?: string | null;
 }
-// ParseRequest
+/** @schema ParseRequest */
 export interface ParseRequest {
   text: string;
 }
-// OriginalAmount
+/** @schema OriginalAmount */
 export interface OriginalAmount {
   amount: string;
   currency: Currency;
 }
-// DraftAmount (base of the drafts)
+/**
+ * Base of the drafts.
+ * @schemaNone shared base of the drafts, no schema of its own
+ */
 export interface DraftAmount {
   amount: string;
   currency: Currency | null;
@@ -62,13 +68,13 @@ export interface DraftAmount {
   exchange_rate: string | null;
   created_at: string;
 }
-// OperationDraft
+/** @schema OperationDraft */
 export interface OperationDraft extends DraftAmount {
   type: 'expense' | 'income';
   wallet_id: number | null;
   description: string;
 }
-// TransferDraft
+/** @schema TransferDraft */
 export interface TransferDraft extends DraftAmount {
   type: 'transfer';
   from_wallet_id: number | null;

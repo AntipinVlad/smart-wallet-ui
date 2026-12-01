@@ -9,7 +9,7 @@ import type {
 } from './analytics.enums';
 
 // ---- Analytics (schemas/analytics.py) ----
-// AnalyticsQuery
+/** @schemaNone query params, not validated */
 export interface AnalyticsQuery {
   period?: PeriodPreset | null;
   date?: string | null;
@@ -18,20 +18,23 @@ export interface AnalyticsQuery {
   wallet_id?: number | null;
   currency?: Currency;
 }
-// CategoriesQuery
+/** @schemaNone query params, not validated */
 export interface CategoriesQuery extends AnalyticsQuery {
   type?: ReportType;
 }
-// TimelineQuery
+/** @schemaNone query params, not validated */
 export interface TimelineQuery extends AnalyticsQuery {
   group_by?: TimelineStep | null;
 }
-// PeriodResponse
+/** @schema PeriodResponse */
 export interface PeriodResponse {
   date_from: string;
   date_to: string;
 }
-// ComparedTotal (base)
+/**
+ * Base of the totals.
+ * @schemaNone shared base of the totals, no schema of its own
+ */
 export interface ComparedTotal {
   amount: string;
   share: number;
@@ -39,16 +42,16 @@ export interface ComparedTotal {
   previous_amount: string;
   change_percent: number | null;
 }
-// SubcategoryTotal
+/** @schema SubcategoryTotal */
 export interface SubcategoryTotal extends ComparedTotal {
   subcategory: string;
 }
-// CategoryTotal
+/** @schema CategoryTotal */
 export interface CategoryTotal extends ComparedTotal {
   category: string;
   subcategories: SubcategoryTotal[];
 }
-// PreviousPeriod
+/** @schema PreviousPeriod */
 export interface PreviousPeriod {
   period: PeriodResponse;
   income: string;
@@ -57,7 +60,7 @@ export interface PreviousPeriod {
   income_change_percent: number | null;
   expense_change_percent: number | null;
 }
-// SummaryResponse
+/** @schema SummaryResponse */
 export interface SummaryResponse {
   period: PeriodResponse;
   currency: Currency;
@@ -69,12 +72,12 @@ export interface SummaryResponse {
   income_by_category: CategoryTotal[];
   previous: PreviousPeriod;
 }
-// CategoryDataset
+/** @schema CategoryDataset */
 export interface CategoryDataset {
   key: PeriodSeries;
   data: number[];
 }
-// CategoriesResponse
+/** @schema CategoriesResponse */
 export interface CategoriesResponse {
   period: PeriodResponse;
   previous_period: PeriodResponse;
@@ -84,12 +87,12 @@ export interface CategoriesResponse {
   labels: string[];
   datasets: CategoryDataset[];
 }
-// TimelineDataset
+/** @schema TimelineDataset */
 export interface TimelineDataset {
   key: TimelineSeries;
   data: number[];
 }
-// TimelineResponse
+/** @schema TimelineResponse */
 export interface TimelineResponse {
   period: PeriodResponse;
   currency: Currency;
@@ -98,13 +101,13 @@ export interface TimelineResponse {
   labels: string[];
   datasets: TimelineDataset[];
 }
-// TipResponse
+/** @schema TipResponse */
 export interface TipResponse {
   kind: TipKind;
   category: string | null;
   text: string;
 }
-// TipsResponse
+/** @schema TipsResponse */
 export interface TipsResponse {
   period: PeriodResponse;
   currency: Currency;

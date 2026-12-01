@@ -1,10 +1,10 @@
 // ---- Pagination (schemas/pagination.py) ----
-// PageParams
+/** @schemaNone client-side pagination query params */
 export interface PageParams {
   page?: number;
   size?: number;
 }
-// Page[T]
+/** @schemaNone generic wrapper; instantiated as OperationsPage */
 export interface Page<T> {
   items: T[];
   total: number;
@@ -14,7 +14,7 @@ export interface Page<T> {
 }
 
 // ---- Health (schemas/health.py) ----
-// HealthResponse
+/** @schema HealthResponse */
 export interface HealthResponse {
   status: 'ok';
 }

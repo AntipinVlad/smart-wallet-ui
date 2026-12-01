@@ -10,7 +10,12 @@
     "e2e": "playwright test",
     "e2e:typecheck": "tsc -p e2e/tsconfig.json",
     "lint": "ng lint",
-    "format": "prettier --write \"src/**/*.{ts,html,scss,css,json}\""
+    "format": "prettier --write \"{src,e2e,scripts}/**/*.{ts,mts,html,scss,css,json}\" \".claude/hooks/**/*.mts\" playwright.config.ts",
+    "format:check": "prettier --check \"{src,e2e,scripts}/**/*.{ts,mts,html,scss,css,json}\" \".claude/hooks/**/*.mts\" playwright.config.ts",
+    "tooling:typecheck": "tsc -p tsconfig.tooling.json",
+    "leak:check": "node scripts/leak-check.mts",
+    "api:check": "node scripts/api-contract/cli.mts",
+    "test:tooling": "node --test \".claude/hooks/**/*.test.mts\" \"scripts/**/*.test.mts\""
   },
   "private": true,
   "packageManager": "npm@11.12.1",

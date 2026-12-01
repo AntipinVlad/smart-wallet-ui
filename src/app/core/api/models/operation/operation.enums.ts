@@ -1,4 +1,4 @@
-// OperationType
+/** @schema OperationType */
 export const OperationType = {
   Expense: 'expense',
   Income: 'income',
@@ -7,7 +7,7 @@ export const OperationType = {
 
 export type OperationType = (typeof OperationType)[keyof typeof OperationType];
 
-// TransferDirection
+/** @schemaNone client-side value, not a schema */
 export const TransferDirection = {
   Outgoing: 'outgoing',
   Incoming: 'incoming',
@@ -15,7 +15,10 @@ export const TransferDirection = {
 
 export type TransferDirection = (typeof TransferDirection)[keyof typeof TransferDirection];
 
-// schemas/operation.py OperationSortField
+/**
+ * Backend: schemas/operation.py.
+ * @schemaNone sort field of a query param, not a schema
+ */
 export const OperationSortField = {
   CreatedAt: 'created_at',
   Amount: 'amount',

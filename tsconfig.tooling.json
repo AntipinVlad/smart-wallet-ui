@@ -1,0 +1,15 @@
+/* Type-checks the Node tooling (.mts) run by Node type stripping: hooks and repo scripts. */
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": [".claude/hooks/**/*.mts", "scripts/**/*.mts"]
+}

@@ -50,7 +50,15 @@ Thumbs.db
 # Local tooling and notes
 /graphify-out
 /docs/HANDOFF.md
+/.env
+/.env.*
+/CLAUDE.local.md
+/.mcp.json
 
-# Claude Code agents, skills, settings and project instructions
-/.claude/
-/CLAUDE.md
+# Claude Code: track only shared process files (allowlist); work artefacts and local settings stay ignored
+/.claude/*
+!/.claude/agents/
+!/.claude/skills/
+!/.claude/hooks/
+!/.claude/settings.json
+/.claude/**/*.local.*

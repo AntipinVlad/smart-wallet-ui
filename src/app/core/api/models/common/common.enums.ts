@@ -1,4 +1,7 @@
-// CurrencyEnum (app/enums.py), lowercase values
+/**
+ * Backend class CurrencyEnum (app/enums.py), lowercase values.
+ * @schema CurrencyEnum
+ */
 export const Currency = {
   Uah: 'uah',
   Usd: 'usd',
@@ -19,7 +22,7 @@ export const Currency = {
 
 export type Currency = (typeof Currency)[keyof typeof Currency];
 
-// Language
+/** @schema Language */
 export const Language = {
   Uk: 'uk',
   En: 'en',
