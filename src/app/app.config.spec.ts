@@ -1,7 +1,9 @@
-import { FetchBackend, HttpBackend } from '@angular/common/http';
+import { FetchBackend, HttpBackend, HttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { NgZone, ɵNoopNgZone } from '@angular/core';
+import { ApplicationInitStatus, Component, NgZone, input, ɵNoopNgZone } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { MatIconRegistry } from '@angular/material/icon';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { TRANSLOCO_CONFIG, TranslocoService } from '@jsverse/transloco';
 import { Router } from '@angular/router';
 import { Actions } from '@ngrx/effects';
@@ -12,6 +14,8 @@ import { firstValueFrom } from 'rxjs';
 import en from '../../public/i18n/en.json';
 import uk from '../../public/i18n/uk.json';
 import { appConfig } from './app.config';
+import { ApiError } from './core/api/api-error';
+import { THEME_STORAGE_KEY } from './core/layout/theme.service';
 
 describe('appConfig', () => {
   describe('change detection', () => {
@@ -56,6 +60,30 @@ describe('appConfig', () => {
     });
   });
 
+  describe('error interceptor', () => {
+    it('turns failed /api/ requests into ApiError', async () => {
+      TestBed.configureTestingModule({
+        providers: [...appConfig.providers, provideHttpClientTesting()],
+      });
+      const httpTesting = TestBed.inject(HttpTestingController);
+      const result = firstValueFrom(TestBed.inject(HttpClient).get('/api/v1/wallets')).then(
+        () => undefined,
+        (e: unknown) => e,
+      );
+
+      httpTesting
+        .expectOne('/api/v1/wallets')
+        .flush(
+          { error: { code: 'WALLET_NOT_FOUND', message: 'nope' } },
+          { status: 404, statusText: 'Not Found' },
+        );
+
+      const error = await result;
+      expect(error).toBeInstanceOf(ApiError);
+      expect((error as ApiError).code).toBe('WALLET_NOT_FOUND');
+    });
+  });
+
   describe('i18n', () => {
     let httpTesting: HttpTestingController;
 
@@ -87,6 +115,102 @@ describe('appConfig', () => {
 
     it('keeps the same keys in every translation file', () => {
       expect(collectKeys(uk)).toEqual(collectKeys(en));
+    });
+  });
+
+  describe('router', () => {
+    @Component({ template: '' })
+    class ProbePage {
+      readonly q = input<string>();
+    }
+
+    afterEach(() => {
+      Reflect.deleteProperty(document, 'startViewTransition');
+    });
+
+    it('binds query params to component inputs', async () => {
+      TestBed.configureTestingModule({ providers: appConfig.providers });
+      TestBed.inject(Router).resetConfig([{ path: 'probe', component: ProbePage }]);
+      const harness = await RouterTestingHarness.create();
+
+      const page = await harness.navigateByUrl('/probe?q=hello', ProbePage);
+
+      expect(page.q()).toBe('hello');
+    });
+
+    it('runs navigations inside a view transition', async () => {
+      const startViewTransition = vi.fn((update: () => unknown) => {
+        const done = Promise.resolve(update()).then(() => undefined);
+        return {
+          ready: Promise.resolve(),
+          finished: done,
+          updateCallbackDone: done,
+          skipTransition: () => undefined,
+        };
+      });
+      Object.defineProperty(document, 'startViewTransition', {
+        value: startViewTransition,
+        configurable: true,
+      });
+      TestBed.configureTestingModule({ providers: appConfig.providers });
+      const router = TestBed.inject(Router);
+      router.resetConfig([{ path: 'probe', component: ProbePage }]);
+
+      await router.navigateByUrl('/probe');
+
+      expect(startViewTransition).toHaveBeenCalled();
+    });
+  });
+
+  describe('icons', () => {
+    it('uses Material Symbols Outlined as the default icon font set', () => {
+      TestBed.configureTestingModule({ providers: appConfig.providers });
+
+      expect(TestBed.inject(MatIconRegistry).getDefaultFontSetClass()).toEqual([
+        'material-symbols-outlined',
+      ]);
+    });
+  });
+
+  describe('shell translations', () => {
+    const NAV_KEYS = ['label', 'dashboard', 'wallets', 'operations', 'analytics', 'settings'];
+    const dictionaries: Record<string, Record<string, Record<string, unknown> | undefined>> = {
+      en,
+      uk,
+    };
+
+    it.each(['en', 'uk'])('%s has non-empty nav.* labels', (lang) => {
+      const nav = dictionaries[lang]['nav'];
+
+      for (const key of NAV_KEYS) {
+        expect(nav?.[key], `nav.${key}`).toEqual(expect.any(String));
+        expect(nav?.[key], `nav.${key}`).not.toBe('');
+      }
+    });
+
+    it.each(['en', 'uk'])('%s has common.appName and no other common.* keys', (lang) => {
+      const common = dictionaries[lang]['common'];
+
+      expect(common?.['appName']).toEqual(expect.any(String));
+      expect(Object.keys(common ?? {})).toEqual(['appName']);
+    });
+  });
+
+  describe('theme', () => {
+    afterEach(() => {
+      localStorage.clear();
+      document.documentElement.style.colorScheme = '';
+    });
+
+    it('applies the stored theme mode on <html> at app initialisation', async () => {
+      localStorage.setItem(THEME_STORAGE_KEY, 'dark');
+      TestBed.configureTestingModule({
+        providers: [...appConfig.providers, provideHttpClientTesting()],
+      });
+
+      await TestBed.inject(ApplicationInitStatus).donePromise;
+
+      expect(document.documentElement.style.colorScheme).toBe('dark');
     });
   });
 });

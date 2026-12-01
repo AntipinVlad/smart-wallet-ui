@@ -1,1 +1,36 @@
-{}
+{
+  "errors": {
+    "NOT_AUTHENTICATED": "Ви не авторизовані.",
+    "INVALID_CREDENTIALS": "Невірний логін або пароль.",
+    "INVALID_REFRESH_TOKEN": "Сесія завершилась. Увійдіть знову.",
+    "WALLET_NOT_FOUND": "Гаманець не знайдено.",
+    "NOT_FOUND": "Не знайдено.",
+    "METHOD_NOT_ALLOWED": "Ця дія недозволена.",
+    "USER_ALREADY_EXISTS": "Користувач з таким логіном вже існує.",
+    "WALLET_ALREADY_EXISTS": "Гаманець у цій валюті вже існує.",
+    "INSUFFICIENT_FUNDS": "Недостатньо коштів.",
+    "VALIDATION_ERROR": "Перевірте введені дані.",
+    "OPERATION_NOT_RECOGNIZED": "Не вдалося розпізнати операцію в тексті.",
+    "INVALID_PERIOD": "Некоректний період.",
+    "RATE_LIMIT_EXCEEDED": "Забагато запитів. Спробуйте пізніше.",
+    "INTERNAL_ERROR": "Внутрішня помилка сервера.",
+    "EXCHANGE_RATE_NOT_FOUND": "Курс обміну не знайдено.",
+    "AI_INVALID_RESPONSE": "AI-сервіс повернув некоректну відповідь.",
+    "EXCHANGE_SERVICE_UNAVAILABLE": "Сервіс курсів валют недоступний.",
+    "AI_SERVICE_UNAVAILABLE": "AI-сервіс недоступний.",
+    "DATABASE_UNAVAILABLE": "Сервіс тимчасово недоступний.",
+    "HTTP_ERROR": "Запит не вдався.",
+    "NETWORK_ERROR": "Немає з'єднання із сервером."
+  },
+  "nav": {
+    "label": "Головна навігація",
+    "dashboard": "Головна",
+    "wallets": "Гаманці",
+    "operations": "Операції",
+    "analytics": "Аналітика",
+    "settings": "Налаштування"
+  },
+  "common": {
+    "appName": "Smart Wallet"
+  }
+}
