@@ -8,7 +8,15 @@ import userEvent from '@testing-library/user-event';
 import { BehaviorSubject, Observable, map, of } from 'rxjs';
 import en from '../../../../../public/i18n/en.json';
 import { routes } from '../../../app.routes';
+import { createFakeSession } from '../../../features/auth/testing/auth-test-helpers';
+import { SessionStore } from '../../auth/session.store';
 import { NAV_COMPACT_QUERY, NAV_EXPANDED_QUERY, NAV_MEDIUM_QUERY } from './shell.component';
+
+function authenticatedSession(): ReturnType<typeof createFakeSession> {
+  const session = createFakeSession();
+  session.status.set('authenticated');
+  return session;
+}
 
 class FakeBreakpointObserver {
   private readonly active = new BehaviorSubject<ReadonlySet<string>>(new Set());
@@ -92,6 +100,7 @@ describe('ShellComponent', () => {
           loader: EnglishLoader,
         }),
         { provide: BreakpointObserver, useValue: breakpoints },
+        { provide: SessionStore, useValue: authenticatedSession() },
       ],
     });
     harness = await RouterTestingHarness.create();

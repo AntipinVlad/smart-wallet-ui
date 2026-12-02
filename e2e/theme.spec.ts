@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { mockAuthenticated } from './fixtures/session';
 
 const THEME_STORAGE_KEY = 'sw.theme';
 
@@ -9,6 +10,8 @@ async function bodyLuminance(page: Page): Promise<number> {
   const [r, g, b] = (background.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
   return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
 }
+
+test.beforeEach(({ page }) => mockAuthenticated(page));
 
 test.describe('theme', () => {
   test('uses the dark surface when the OS is dark and no mode is stored', async ({ page }) => {

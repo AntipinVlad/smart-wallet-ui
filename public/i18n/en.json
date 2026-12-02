@@ -22,6 +22,36 @@
     "HTTP_ERROR": "Request failed.",
     "NETWORK_ERROR": "No connection to the server."
   },
+  "auth": {
+    "loginTitle": "Sign in",
+    "registerTitle": "Create account",
+    "loginLabel": "Login",
+    "passwordLabel": "Password",
+    "timezoneLabel": "Time zone",
+    "languageLabel": "Language",
+    "signIn": "Sign in",
+    "createAccount": "Create account",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "toRegister": "No account? Register",
+    "toLogin": "Already have an account? Sign in",
+    "logout": "Log out",
+    "requestId": "Request ID: {{ requestId }}",
+    "rateLimited": "Too many attempts. Try again in {{ seconds }} s.",
+    "languages": {
+      "en": "English",
+      "uk": "Ukrainian"
+    },
+    "errors": {
+      "loginRequired": "Enter your login.",
+      "loginMaxLength": "The login must be at most 127 characters.",
+      "passwordRequired": "Enter your password.",
+      "passwordMinLength": "The password must be at least 8 characters.",
+      "passwordMaxLength": "The password must be at most 128 characters.",
+      "timezoneRequired": "Select a time zone.",
+      "timezoneInvalid": "Select a time zone from the list."
+    }
+  },
   "nav": {
     "label": "Main navigation",
     "dashboard": "Dashboard",

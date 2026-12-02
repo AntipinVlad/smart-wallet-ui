@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { mockAuthenticated } from './fixtures/session';
 
 const NAV_LABELS = ['Dashboard', 'Wallets', 'Operations', 'Analytics', 'Settings'];
 const MIN_TOUCH_TARGET = 48;
@@ -18,6 +19,8 @@ async function expectTouchTargets(nav: Locator): Promise<void> {
 }
 
 test.describe('application shell', () => {
+  test.beforeEach(({ page }) => mockAuthenticated(page));
+
   test('boots without console errors', async ({ page }) => {
     const consoleErrors: string[] = [];
     page.on('console', (message) => {

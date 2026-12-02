@@ -9,8 +9,10 @@ import {
 import { MatIconRegistry } from '@angular/material/icon';
 import { provideRouter, withComponentInputBinding, withViewTransitions } from '@angular/router';
 import { routes } from './app.routes';
-import { errorInterceptor } from './core/http/error.interceptor';
+import { SessionStore } from './core/auth/session.store';
+import { API_INTERCEPTORS } from './core/http/http.config';
 import { provideI18n } from './core/i18n/i18n.config';
+import { provideLanguageSync } from './core/i18n/language-sync';
 import { provideTheme } from './core/layout/theme.service';
 import { provideAppState } from './core/state/state.config';
 
@@ -22,9 +24,11 @@ export const appConfig: ApplicationConfig = {
     provideAppInitializer(() => {
       inject(MatIconRegistry).setDefaultFontSetClass('material-symbols-outlined');
     }),
-    provideHttpClient(withInterceptors([errorInterceptor])),
+    provideAppInitializer(() => inject(SessionStore).restore()),
+    provideHttpClient(withInterceptors(API_INTERCEPTORS)),
     provideAppState(),
     provideI18n(),
+    provideLanguageSync(),
     provideTheme(),
   ],
 };

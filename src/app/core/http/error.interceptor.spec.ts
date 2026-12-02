@@ -188,4 +188,13 @@ describe('errorInterceptor', () => {
 
     expect(await result).not.toBeInstanceOf(ApiError);
   });
+
+  it('does not normalise failures of URLs that only contain /api/ in the middle', async () => {
+    const result = rejection('/i18n/api/x.json');
+    httpTesting
+      .expectOne('/i18n/api/x.json')
+      .flush('missing', { status: 404, statusText: 'Not Found' });
+
+    expect(await result).not.toBeInstanceOf(ApiError);
+  });
 });
