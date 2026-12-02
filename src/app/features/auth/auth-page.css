@@ -1,0 +1,65 @@
+:host {
+  --auth-touch-target: 48px;
+  --auth-card-width: 28rem;
+  --auth-gap: 16px;
+
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 100dvh;
+  padding: var(--auth-gap);
+  background: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--auth-gap);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--auth-card-width);
+  align-self: center;
+  padding: calc(var(--auth-gap) * 1.5);
+  border-radius: var(--mat-sys-corner-large);
+  background: var(--mat-sys-surface-container);
+}
+
+h1 {
+  margin: 0;
+  font: var(--mat-sys-headline-small);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--auth-gap);
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+app-form-error {
+  color: var(--mat-sys-error);
+  font: var(--mat-sys-body-medium);
+}
+
+app-form-error:empty {
+  display: none;
+}
+
+.submit,
+.switch-link {
+  min-height: var(--auth-touch-target);
+}
+
+.switch-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toggle {
+  --mat-icon-button-state-layer-size: var(--auth-touch-target);
+}

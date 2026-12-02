@@ -15,6 +15,7 @@ import en from '../../public/i18n/en.json';
 import uk from '../../public/i18n/uk.json';
 import { appConfig } from './app.config';
 import { ApiError } from './core/api/api-error';
+import { SessionStore } from './core/auth/session.store';
 import { THEME_STORAGE_KEY } from './core/layout/theme.service';
 
 describe('appConfig', () => {
@@ -43,6 +44,12 @@ describe('appConfig', () => {
     });
 
     it('keeps the current router url in the store', async () => {
+      TestBed.configureTestingModule({ providers: [provideHttpClientTesting()] });
+      const httpTesting = TestBed.inject(HttpTestingController);
+      const done = TestBed.inject(ApplicationInitStatus).donePromise;
+      const me = await vi.waitFor(() => httpTesting.expectOne('/api/v1/users/me'));
+      me.flush({ id: 1, login: 'alice', timezone: 'Europe/Kyiv', language: 'en' });
+      await done;
       const { selectUrl } = getRouterSelectors();
       const url = TestBed.inject(Store).selectSignal(selectUrl);
 
@@ -84,6 +91,29 @@ describe('appConfig', () => {
     });
   });
 
+  describe('auth interceptor', () => {
+    it('refreshes the session and retries a 401 API request', async () => {
+      TestBed.configureTestingModule({
+        providers: [...appConfig.providers, provideHttpClientTesting()],
+      });
+      const httpTesting = TestBed.inject(HttpTestingController);
+      const result = firstValueFrom(TestBed.inject(HttpClient).get('/api/v1/wallets'));
+
+      httpTesting
+        .expectOne('/api/v1/wallets')
+        .flush(
+          { error: { code: 'NOT_AUTHENTICATED', message: 'no' } },
+          { status: 401, statusText: 'Unauthorized' },
+        );
+      const refresh = await vi.waitFor(() => httpTesting.expectOne('/api/v1/auth/refresh'));
+      refresh.flush(null, { status: 204, statusText: 'No Content' });
+      const retry = await vi.waitFor(() => httpTesting.expectOne('/api/v1/wallets'));
+      retry.flush({ items: [] });
+
+      expect(await result).toEqual({ items: [] });
+    });
+  });
+
   describe('i18n', () => {
     let httpTesting: HttpTestingController;
 
@@ -94,7 +124,10 @@ describe('appConfig', () => {
       httpTesting = TestBed.inject(HttpTestingController);
     });
 
-    afterEach(() => httpTesting.verify());
+    afterEach(() => {
+      httpTesting.match('/api/v1/users/me');
+      httpTesting.verify();
+    });
 
     it('supports en and uk with en as default and fallback language', () => {
       const config = TestBed.inject(TRANSLOCO_CONFIG);
@@ -196,6 +229,65 @@ describe('appConfig', () => {
     });
   });
 
+  describe('session restore', () => {
+    let httpTesting: HttpTestingController;
+
+    beforeEach(() => {
+      TestBed.configureTestingModule({
+        providers: [...appConfig.providers, provideHttpClientTesting()],
+      });
+      httpTesting = TestBed.inject(HttpTestingController);
+    });
+
+    it('waits for GET /users/me before the app is initialised and authenticates on 200', async () => {
+      const user = { id: 1, login: 'alice', timezone: 'Europe/Kyiv', language: 'en' };
+      let initialised = false;
+      const done = TestBed.inject(ApplicationInitStatus).donePromise.then(() => {
+        initialised = true;
+      });
+      const req = httpTesting.expectOne('/api/v1/users/me');
+      expect(initialised).toBe(false);
+
+      req.flush(user);
+      await done;
+
+      const session = TestBed.inject(SessionStore);
+      expect(session.status()).toBe('authenticated');
+      expect(session.user()).toEqual(user);
+    });
+
+    it('boots anonymous when GET /users/me answers 401', async () => {
+      const done = TestBed.inject(ApplicationInitStatus).donePromise;
+      const unauthorized = { status: 401, statusText: 'Unauthorized' };
+      httpTesting
+        .expectOne('/api/v1/users/me')
+        .flush({ error: { code: 'NOT_AUTHENTICATED', message: 'no' } }, unauthorized);
+      const refresh = await vi.waitFor(() => httpTesting.expectOne('/api/v1/auth/refresh'));
+      refresh.flush({ error: { code: 'INVALID_REFRESH_TOKEN', message: 'no' } }, unauthorized);
+
+      await done;
+
+      expect(TestBed.inject(SessionStore).status()).toBe('anonymous');
+    });
+  });
+
+  describe('language sync', () => {
+    it('switches the active language to the restored user language', async () => {
+      TestBed.configureTestingModule({
+        providers: [...appConfig.providers, provideHttpClientTesting()],
+      });
+      const httpTesting = TestBed.inject(HttpTestingController);
+      const done = TestBed.inject(ApplicationInitStatus).donePromise;
+      httpTesting
+        .expectOne('/api/v1/users/me')
+        .flush({ id: 1, login: 'alice', timezone: 'Europe/Kyiv', language: 'uk' });
+      await done;
+      TestBed.tick();
+
+      expect(TestBed.inject(TranslocoService).getActiveLang()).toBe('uk');
+    });
+  });
+
   describe('theme', () => {
     afterEach(() => {
       localStorage.clear();
@@ -207,9 +299,13 @@ describe('appConfig', () => {
       TestBed.configureTestingModule({
         providers: [...appConfig.providers, provideHttpClientTesting()],
       });
-
-      await TestBed.inject(ApplicationInitStatus).donePromise;
-
+      const done = TestBed.inject(ApplicationInitStatus).donePromise;
+      const httpTesting = TestBed.inject(HttpTestingController);
+      const unauthorized = { status: 401, statusText: 'Unauthorized' };
+      httpTesting.expectOne('/api/v1/users/me').flush(null, unauthorized);
+      const refresh = await vi.waitFor(() => httpTesting.expectOne('/api/v1/auth/refresh'));
+      refresh.flush(null, unauthorized);
+      await done;
       expect(document.documentElement.style.colorScheme).toBe('dark');
     });
   });

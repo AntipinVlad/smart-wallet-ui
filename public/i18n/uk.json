@@ -22,6 +22,36 @@
     "HTTP_ERROR": "Запит не вдався.",
     "NETWORK_ERROR": "Немає з'єднання із сервером."
   },
+  "auth": {
+    "loginTitle": "Вхід",
+    "registerTitle": "Створення облікового запису",
+    "loginLabel": "Логін",
+    "passwordLabel": "Пароль",
+    "timezoneLabel": "Часовий пояс",
+    "languageLabel": "Мова",
+    "signIn": "Увійти",
+    "createAccount": "Створити обліковий запис",
+    "showPassword": "Показати пароль",
+    "hidePassword": "Сховати пароль",
+    "toRegister": "Немає облікового запису? Зареєструватися",
+    "toLogin": "Уже є обліковий запис? Увійти",
+    "logout": "Вийти",
+    "requestId": "ID запиту: {{ requestId }}",
+    "rateLimited": "Забагато спроб. Повторіть через {{ seconds }} с.",
+    "languages": {
+      "en": "Англійська",
+      "uk": "Українська"
+    },
+    "errors": {
+      "loginRequired": "Введіть логін.",
+      "loginMaxLength": "Логін має містити не більше 127 символів.",
+      "passwordRequired": "Введіть пароль.",
+      "passwordMinLength": "Пароль має містити щонайменше 8 символів.",
+      "passwordMaxLength": "Пароль має містити не більше 128 символів.",
+      "timezoneRequired": "Оберіть часовий пояс.",
+      "timezoneInvalid": "Оберіть часовий пояс зі списку."
+    }
+  },
   "nav": {
     "label": "Головна навігація",
     "dashboard": "Головна",

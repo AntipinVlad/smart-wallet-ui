@@ -1,0 +1,92 @@
+<main class="card">
+  <h1>{{ 'auth.registerTitle' | transloco }}</h1>
+  <app-form-error [error]="formError()" [countdown]="retry.remaining()" />
+  <form novalidate (submit)="onSubmit($event)">
+    <mat-form-field>
+      <mat-label>{{ 'auth.loginLabel' | transloco }}</mat-label>
+      <input matInput autocomplete="username" [formField]="account.login" />
+      @for (error of account.login().errors(); track $index) {
+        <mat-error>
+          @if (error.kind === serverErrorKind) {
+            {{ error.message }}
+          } @else {
+            {{ error.message ?? '' | transloco }}
+          }
+        </mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>{{ 'auth.passwordLabel' | transloco }}</mat-label>
+      <input
+        matInput
+        autocomplete="new-password"
+        [type]="passwordVisible() ? 'text' : 'password'"
+        [formField]="account.password"
+      />
+      <button
+        mat-icon-button
+        class="toggle"
+        matSuffix
+        type="button"
+        [attr.aria-label]="
+          (passwordVisible() ? 'auth.hidePassword' : 'auth.showPassword') | transloco
+        "
+        [attr.aria-pressed]="passwordVisible()"
+        (click)="togglePasswordVisibility()"
+      >
+        <mat-icon aria-hidden="true">{{
+          passwordVisible() ? 'visibility_off' : 'visibility'
+        }}</mat-icon>
+      </button>
+      @for (error of account.password().errors(); track $index) {
+        <mat-error>
+          @if (error.kind === serverErrorKind) {
+            {{ error.message }}
+          } @else {
+            {{ error.message ?? '' | transloco }}
+          }
+        </mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>{{ 'auth.timezoneLabel' | transloco }}</mat-label>
+      <input
+        matInput
+        autocomplete="off"
+        [matAutocomplete]="zoneAutocomplete"
+        [formField]="account.timezone"
+      />
+      <mat-autocomplete #zoneAutocomplete="matAutocomplete">
+        @for (zone of filteredZones(); track zone) {
+          <mat-option [value]="zone">{{ zone }}</mat-option>
+        }
+      </mat-autocomplete>
+      @for (error of account.timezone().errors(); track $index) {
+        <mat-error>
+          @if (error.kind === serverErrorKind) {
+            {{ error.message }}
+          } @else {
+            {{ error.message ?? '' | transloco }}
+          }
+        </mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>{{ 'auth.languageLabel' | transloco }}</mat-label>
+      <mat-select [formField]="account.language">
+        @for (language of languages; track language) {
+          <mat-option [value]="language">{{ 'auth.languages.' + language | transloco }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <button
+      mat-flat-button
+      class="submit"
+      type="submit"
+      [disabled]="session.isLoading() || retry.active()"
+    >
+      {{ 'auth.createAccount' | transloco }}
+    </button>
+  </form>
+  <a mat-button class="switch-link" routerLink="/login">{{ 'auth.toLogin' | transloco }}</a>
+</main>
